@@ -220,18 +220,40 @@ function HomeScreen({ navigation }) {
 
       {/* Footer Bar */}
       <View style={styles.footerBar}>
-        <TouchableOpacity style={styles.footerButton}>
-          <Ionicons name="home" size={26} color="#2C2F7B" />
-          <Text style={styles.footerText}>Home</Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.footerButton}>
+        <TouchableOpacity style={styles.footerButton} onPress={() => navigation.navigate("Notifications")}>
           <Ionicons name="notifications" size={26} color="#2C2F7B" />
           <Text style={styles.footerText}>Notify</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.footerButton}>
+        <TouchableOpacity style={styles.footerButton} onPress={() => navigation.navigate("FAQ")}>
           <FontAwesome5 name="question-circle" size={26} color="#2C2F7B" />
           <Text style={styles.footerText}>FAQ</Text>
         </TouchableOpacity>
+        {userProfile?.role === "vendor" && (
+          <TouchableOpacity style={styles.footerButton} onPress={() => navigation.navigate("UserList")}>
+            <MaterialIcons
+              name={"person"}
+              size={26}
+              color="#2C2F7B"
+            />
+            <Text style={styles.footerText}>
+              {"User List"}
+            </Text>
+          </TouchableOpacity>
+        )}
+
+        {userProfile?.role === "vendor" && (
+          <TouchableOpacity style={styles.footerButton} onPress={() => navigation.navigate("ChitList")}>
+            <MaterialIcons
+              name={"format-list-bulleted"}
+              size={26}
+              color="#2C2F7B"
+            />
+            <Text style={styles.footerText}>
+              {"Chit List"}
+            </Text>
+          </TouchableOpacity>
+        )}
+
       </View>
     </View>
   );

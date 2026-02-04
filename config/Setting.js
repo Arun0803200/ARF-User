@@ -30,4 +30,5 @@ export const getProfile = {
   fullName: 'Gopala Krishnan Ealumalai',
   fullNameTamil: 'கோபால கிருஷ்ணன் ஏழுமலை',
   profilePhoto: 'https://i.pravatar.cc/709',
+  role: 'vendor',
 };

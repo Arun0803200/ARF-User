@@ -7,6 +7,7 @@ import {
   TextInput,
   StyleSheet,
   StatusBar,
+  Alert,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LABELS } from '../config/Setting';
@@ -19,11 +20,33 @@ function ProfileEditScreen({ route, navigation }) {
 
   const T = LABELS[language] || LABELS.en;
 
+  /* ---------- LOGOUT ---------- */
+  const onLogout = () => {
+    Alert.alert(
+      T.logout || 'Logout',
+      T.logoutConfirm || 'Are you sure you want to logout?',
+      [
+        { text: T.cancel || 'Cancel', style: 'cancel' },
+        {
+          text: T.logout || 'Logout',
+          style: 'destructive',
+          onPress: () => {
+            // TODO: clear auth token / AsyncStorage if needed
+            navigation.reset({
+              index: 0,
+              routes: [{ name: 'Login' }],
+            });
+          },
+        },
+      ]
+    );
+  };
+
   return (
     <View style={styles.container}>
       <StatusBar barStyle="light-content" />
 
-      {/* Header */}
+      {/* ---------- HEADER ---------- */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
           <Ionicons name="arrow-back" size={26} color="#FFF" />
@@ -33,11 +56,14 @@ function ProfileEditScreen({ route, navigation }) {
         <View style={{ width: 26 }} />
       </View>
 
-      {/* Card */}
+      {/* ---------- CARD ---------- */}
       <View style={styles.card}>
         {/* Avatar */}
         <View style={styles.avatarWrapper}>
-          <Image source={{ uri: userProfile.profilePhoto }} style={styles.avatar} />
+          <Image
+            source={{ uri: userProfile.profilePhoto }}
+            style={styles.avatar}
+          />
           <View style={styles.editIcon}>
             <Ionicons name="camera" size={16} color="#FFF" />
           </View>
@@ -60,7 +86,12 @@ function ProfileEditScreen({ route, navigation }) {
             style={[styles.langBtn, language === 'en' && styles.langActive]}
             onPress={() => setLanguage('en')}
           >
-            <Text style={[styles.langText, language === 'en' && styles.langTextActive]}>
+            <Text
+              style={[
+                styles.langText,
+                language === 'en' && styles.langTextActive,
+              ]}
+            >
               English
             </Text>
           </TouchableOpacity>
@@ -69,7 +100,12 @@ function ProfileEditScreen({ route, navigation }) {
             style={[styles.langBtn, language === 'ta' && styles.langActive]}
             onPress={() => setLanguage('ta')}
           >
-            <Text style={[styles.langText, language === 'ta' && styles.langTextActive]}>
+            <Text
+              style={[
+                styles.langText,
+                language === 'ta' && styles.langTextActive,
+              ]}
+            >
               தமிழ்
             </Text>
           </TouchableOpacity>
@@ -86,10 +122,21 @@ function ProfileEditScreen({ route, navigation }) {
           <Ionicons name="save-outline" size={18} color="#FFF" />
           <Text style={styles.saveText}>{T.save}</Text>
         </TouchableOpacity>
+
+        {/* ---------- LOGOUT (LOW PRIORITY) ---------- */}
+        <TouchableOpacity onPress={onLogout} style={styles.logoutBtn}>
+          <Text style={styles.logoutText}>
+            {T.logout || 'Logout'}
+          </Text>
+        </TouchableOpacity>
       </View>
     </View>
   );
 }
+
+export default ProfileEditScreen;
+
+/* ===================== STYLES ===================== */
 
 const styles = StyleSheet.create({
   container: {
@@ -199,6 +246,15 @@ const styles = StyleSheet.create({
     marginLeft: 8,
     fontSize: 16,
   },
-});
 
-export default ProfileEditScreen;
+  /* Logout (Low Priority) */
+  logoutBtn: {
+    marginTop: 16,
+    alignItems: 'center',
+  },
+  logoutText: {
+    fontSize: 13,
+    color: '#9E9E9E',
+    textDecorationLine: 'underline',
+  },
+});
